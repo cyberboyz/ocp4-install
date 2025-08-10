@@ -21,6 +21,12 @@ ocp-cp-3.lab.ocp.lan.         IN      A      192.168.22.203
 ; Worker Nodes
 ocp-w-1.lab.ocp.lan.        IN      A      192.168.22.211
 ocp-w-2.lab.ocp.lan.        IN      A      192.168.22.212
+ocp-w-3.lab.ocp.lan.        IN      A      192.168.22.213
+
+; Infra Nodes
+ocp-i-1.lab.ocp.lan.        IN      A      192.168.22.221
+ocp-i-2.lab.ocp.lan.        IN      A      192.168.22.222
+ocp-i-3.lab.ocp.lan.        IN      A      192.168.22.223
 
 ; OpenShift Internal - Load balancer
 api.lab.ocp.lan.        IN    A    192.168.22.1

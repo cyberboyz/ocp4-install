@@ -677,3 +677,4 @@
    ```bash
    oc edit schedulers.config.openshift.io cluster
    ```
+# ocp4-install

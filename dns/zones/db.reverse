@@ -21,3 +21,8 @@ $TTL    604800
 ;
 211    IN    PTR    ocp-w-1.lab.ocp.lan.
 212    IN    PTR    ocp-w-2.lab.ocp.lan.
+213    IN    PTR    ocp-w-3.lab.ocp.lan.
+;
+221    IN    PTR    ocp-i-1.lab.ocp.lan.
+222    IN    PTR    ocp-i-2.lab.ocp.lan.
+223    IN    PTR    ocp-i-3.lab.ocp.lan.

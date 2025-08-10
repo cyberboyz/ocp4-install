@@ -1,24 +1,33 @@
 apiVersion: v1
 baseDomain: ocp.lan
 compute:
-  - hyperthreading: Enabled
-    name: worker
-    replicas: 0 # Must be set to 0 for User Provisioned Installation as worker nodes will be manually deployed.
+- hyperthreading: Enabled
+  name: worker
+  replicas: 0
 controlPlane:
   hyperthreading: Enabled
   name: master
   replicas: 3
+fips: false
+imageContentSources:
+- mirrors:
+  - registry.ocp.lan:8443/ocp4/openshift4
+  source: quay.io/openshift-release-dev/ocp-release
+- mirrors:
+  - registry.ocp.lan:8443/ocp4/openshift4
+  source: quay.io/openshift-release-dev/ocp-v4.0-art-dev
 metadata:
-  name: lab # Cluster name
+  name: lab
 networking:
   clusterNetwork:
-    - cidr: 10.128.0.0/14
-      hostPrefix: 23
-  networkType: OpenShiftSDN
+  - cidr: 10.128.0.0/14
+    hostPrefix: 23
+  machineNetwork:
+  - cidr: 192.168.0.0/24
+  networkType: OVNKubernetes
   serviceNetwork:
-    - 172.30.0.0/16
+  - 172.30.0.0/16
 platform:
   none: {}
-fips: false
-pullSecret: '{"auths": ...}'
-sshKey: "ssh-ed25519 AAAA..."
+pullSecret: '{"auths":{"registry.ocp.lan:8443":{"auth":"YWRtaW46Y2hhbmdlbWU="},"cloud.openshift.com":{"auth":"b3BlbnNoaWZ0LXJlbGVhc2UtZGV2K29jbV9hY2Nlc3NfZjI3ZDA0MWY1MDExNGQ0OWI3MGQzNTY2M2Q3Nzg3N2I6NTExS1BKVVhVWjE4NkdIWlNZSFNMRTlYOU1DMjdWMVhCRFk2STk3S0s0WUMyOEJXTFNBVjNVUlNRNDVXTldKUg==","email":"fattah.rahadian@multipolar.com"},"quay.io":{"auth":"b3BlbnNoaWZ0LXJlbGVhc2UtZGV2K29jbV9hY2Nlc3NfZjI3ZDA0MWY1MDExNGQ0OWI3MGQzNTY2M2Q3Nzg3N2I6NTExS1BKVVhVWjE4NkdIWlNZSFNMRTlYOU1DMjdWMVhCRFk2STk3S0s0WUMyOEJXTFNBVjNVUlNRNDVXTldKUg==","email":"fattah.rahadian@multipolar.com"},"registry.connect.redhat.com":{"auth":"fHVoYy1wb29sLWNiMDNmMTYzLWUxZDUtNDQ4Ni1iYzMwLWI5ZTQyOTYwNjg2NTpleUpoYkdjaU9pSlNVelV4TWlKOS5leUp6ZFdJaU9pSTFPRGhsT1RjNFltTXdZVFkwWXpjNFlURmhNR1V6WmpBd01HRmhNV1kzTWlKOS5FS2xHZTM1TTZDMEFZYTZZOUVZeWs4YmJ3cFJWUVl1aWtlcXlIMkpILWJGN3ZIRzFJMThWbDJtWEtKSFprQy1VZllqNHpnWmJBaWJqWk11UzhQQlh6QzhMekF5bUlDdHRFVDZoV2NKZ1Nra1RSd1BJUnBNdzU0cVdtNzY4X0NDeFhjUVpTdFBqeWxLcTMxeXphN0licnVSMnhwQlVOVUJVVnNDOEdiT3ZYaWItRl84a3laamxmZXA2SlVYVldnQkh3ZVA5ckJ6N1poOUtYSkd1NVd5SGdSZWoxRHZvUWJhLVBaRXdwUUtLQlRqRVVKRk5fSEhXLWV6QXJ1X0IzWXZ6ckFRWC1fT1hRV01KMEZrWm5fTkpsTVVlTHpvUXBnZnYtYUlZZlFyOUVrMkZhM2VidU5zRmlzdC1icnRiVE9WeF96c0JLbjhRdXkwT1RfM1BJenllYmduQjBGdHUteVVxdXItdFNyQk5DQmIzcndLempKVDdMM011a2ZiemFfdXBjSVphOXVIdXVhRHhlVFhEdTAwMDBYVm16SVhFa1dUUGkyWS1fUHFvY2tiNVd2dUxldEFrVFBkTWw4VVVfZG1EdzF6dTRLNzBnWlU4TDZPVzlBQVowU0gzVmw3TDFWS0oxWDQ5SU5pMWJhdGNUQi0tUmNRUTFHcEQxS1ZNMzNTdUo4X2UwcHRyRGZUaU8xZ3ZwZUd2bkcybS1LczJsYnJUTTNlSXpnM21GeTR3ZXVNN21ocEF1QU94Wk9WZ3h6cldPbThYdDlMdFpXSzVXaDBQaUF1N0tIZ0xtbXh6SThfME9fTnFuZnJNM0RoYWIzT0F3WkZteVB1VzNDc0Z6Ymx3eGtxbkJDUXN5QkhKLWJSVjhZSF9RX2tNZXdab0dwdVVpQXJueVlyR19RRQ==","email":"fattah.rahadian@multipolar.com"},"registry.redhat.io":{"auth":"fHVoYy1wb29sLWNiMDNmMTYzLWUxZDUtNDQ4Ni1iYzMwLWI5ZTQyOTYwNjg2NTpleUpoYkdjaU9pSlNVelV4TWlKOS5leUp6ZFdJaU9pSTFPRGhsT1RjNFltTXdZVFkwWXpjNFlURmhNR1V6WmpBd01HRmhNV1kzTWlKOS5FS2xHZTM1TTZDMEFZYTZZOUVZeWs4YmJ3cFJWUVl1aWtlcXlIMkpILWJGN3ZIRzFJMThWbDJtWEtKSFprQy1VZllqNHpnWmJBaWJqWk11UzhQQlh6QzhMekF5bUlDdHRFVDZoV2NKZ1Nra1RSd1BJUnBNdzU0cVdtNzY4X0NDeFhjUVpTdFBqeWxLcTMxeXphN0licnVSMnhwQlVOVUJVVnNDOEdiT3ZYaWItRl84a3laamxmZXA2SlVYVldnQkh3ZVA5ckJ6N1poOUtYSkd1NVd5SGdSZWoxRHZvUWJhLVBaRXdwUUtLQlRqRVVKRk5fSEhXLWV6QXJ1X0IzWXZ6ckFRWC1fT1hRV01KMEZrWm5fTkpsTVVlTHpvUXBnZnYtYUlZZlFyOUVrMkZhM2VidU5zRmlzdC1icnRiVE9WeF96c0JLbjhRdXkwT1RfM1BJenllYmduQjBGdHUteVVxdXItdFNyQk5DQmIzcndLempKVDdMM011a2ZiemFfdXBjSVphOXVIdXVhRHhlVFhEdTAwMDBYVm16SVhFa1dUUGkyWS1fUHFvY2tiNVd2dUxldEFrVFBkTWw4VVVfZG1EdzF6dTRLNzBnWlU4TDZPVzlBQVowU0gzVmw3TDFWS0oxWDQ5SU5pMWJhdGNUQi0tUmNRUTFHcEQxS1ZNMzNTdUo4X2UwcHRyRGZUaU8xZ3ZwZUd2bkcybS1LczJsYnJUTTNlSXpnM21GeTR3ZXVNN21ocEF1QU94Wk9WZ3h6cldPbThYdDlMdFpXSzVXaDBQaUF1N0tIZ0xtbXh6SThfME9fTnFuZnJNM0RoYWIzT0F3WkZteVB1VzNDc0Z6Ymx3eGtxbkJDUXN5QkhKLWJSVjhZSF9RX2tNZXdab0dwdVVpQXJueVlyR19RRQ==","email":"fattah.rahadian@multipolar.com"}}}'
+sshKey: ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCpRq2NLWVTEszTzcnoXMadPjBK2AOOZppKfk793q3RmiQgwAIqKVLUFWeXIC3s0yHPeMwlIFVmTWxjyJI3IIbYBh9Wv6DjeGOTQrRrQCBG23MC48x9kx9GAgOBByDqvPtXTtFpQH5k95QNpeuwNJImjA28oBpELex+WuAB4zQogxKZrH4+N05X5VuSYuzlapSlMax9KEy8lCn8Wm3iOcmReNTw4pNI4tWU4ixvzD4/d2bkWoAQ2BeQmJBQEFIfHPxN2misPxMh3zzNnodUqZjLn0sf1u81o1C/qLHkpZF4I1bHbIe6auNgZAdTry2eQ6N53T0JvMhGnikKFHDW5T73EFPwb0Mw3/v1QEgMDiRjCl7B7zGSGtEr6tzNRx0yDONilz4JbQ5euSJiciDv9Qj6AMaP1fDxuLLW2q2bevM6WIF/qzuzW7+IojvYbtMIUzYNzDiaaqcgupNrl8iCBXi2TaN9kWsE3tEqJCYOudAwrCrqqmHnkx6ryIQ/4kd0fR8mY4ndavAEOB2C1ICxgFkktYM7QcoICCcIUVs0aHjxlciPrnYJkO2HP6SDNZfGM1x8xDf9H3L8YWCkDrVauYBRHDdjlGM9ircPFBvyyGcONSMcPktOiaEd7mjAnKIWw6FIQU5B2HZsIyRA9FCMVenqeCA4+kOTqDe1b3o5Seoj3Q==
